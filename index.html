@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>뭐먹지냥? — 오늘 뭐 먹지?</title>
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="app">
+
+    <!-- 헤더 -->
+    <header class="header">
+      <div class="logo">
+        <span class="logo-paw">🐾</span>
+        <h1>뭐먹지냥?</h1>
+      </div>
+      <p class="subtitle">오늘의 메뉴 결정을 도와줄게!</p>
+    </header>
+
+    <!-- 오늘의 추천 -->
+    <section class="section today-section">
+      <h2 class="section-title">✨ 오늘의 추천</h2>
+      <div class="food-card" id="todayCard">
+        <div class="card-emoji" id="todayEmoji">🍖</div>
+        <div class="card-body">
+          <span class="badge" id="todayCategory">한식</span>
+          <h3 class="card-name" id="todayName">불고기</h3>
+          <p class="card-desc" id="todayDesc">달콤 짭조름한 양념에 밥 한 그릇 뚝딱!</p>
+          <p class="card-phrase" id="todayPhrase">"오늘은 고기 앞으로 가라냥!"</p>
+          <div class="card-tags" id="todayTags"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 필터 -->
+    <section class="section filter-section">
+      <h2 class="section-title">🐱 취향 고르기 <span class="hint">(중복 선택 가능)</span></h2>
+      <div class="filter-tags" id="filterContainer">
+        <button class="tag-btn" data-filter="혼밥">#혼밥</button>
+        <button class="tag-btn" data-filter="배달">#배달</button>
+        <button class="tag-btn" data-filter="야식">#야식</button>
+        <button class="tag-btn" data-filter="한식">#한식</button>
+        <button class="tag-btn" data-filter="중식">#중식</button>
+        <button class="tag-btn" data-filter="일식">#일식</button>
+        <button class="tag-btn" data-filter="양식">#양식</button>
+        <button class="tag-btn" data-filter="매운 음식">#매운 음식</button>
+        <button class="tag-btn" data-filter="가벼운 음식">#가벼운 음식</button>
+        <button class="tag-btn" data-filter="든든한 음식">#든든한 음식</button>
+        <button class="tag-btn" data-filter="국물">#국물</button>
+        <button class="tag-btn" data-filter="면">#면</button>
+        <button class="tag-btn" data-filter="밥">#밥</button>
+        <button class="tag-btn" data-filter="디저트">#디저트</button>
+        <button class="tag-btn" data-filter="카페">#카페</button>
+      </div>
+    </section>
+
+    <!-- 룰렛 + 버튼 -->
+    <section class="section action-section">
+      <div class="roulette-box">
+        <div class="roulette-label">▼</div>
+        <div class="roulette-window">
+          <div class="roulette-track" id="rouletteTrack">
+            <div class="roulette-item">? 뭐 먹지 ?</div>
+          </div>
+        </div>
+      </div>
+      <div class="btn-group">
+        <button class="btn btn-outline" id="rouletteBtn" data-testid="button-roulette">
+          🎲 룰렛 돌리기
+        </button>
+        <button class="btn btn-primary" id="pickBtn" data-testid="button-pick">
+          🍽️ 랜덤 추천받기
+        </button>
+      </div>
+    </section>
+
+    <!-- 결과 모달 -->
+    <div class="modal-backdrop" id="modalBackdrop">
+      <div class="modal" id="resultModal">
+        <button class="close-btn" id="closeModalBtn" data-testid="button-close-modal">✕</button>
+        <div class="modal-emoji" id="resultEmoji">🍖</div>
+        <div class="modal-body">
+          <span class="badge" id="resultCategory">카테고리</span>
+          <h3 class="modal-name" id="resultName">음식 이름</h3>
+          <p class="modal-desc" id="resultDesc">음식 설명</p>
+          <p class="modal-phrase" id="resultPhrase">"냥냥!"</p>
+          <div class="modal-tags" id="resultTags"></div>
+          <button class="btn btn-save" id="saveMenuBtn" data-testid="button-save-menu">
+            🔖 이 메뉴 저장하기
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 찜한 메뉴 -->
+    <section class="section saved-section">
+      <h2 class="section-title">❤️ 내가 찜한 메뉴 <span class="saved-count" id="savedCount">(0)</span></h2>
+      <div class="saved-list" id="savedListContainer">
+        <p class="empty-msg" id="emptyMsg">아직 찜한 메뉴가 없다냥 🐾</p>
+      </div>
+    </section>
+
+    <!-- 토스트 -->
+    <div class="toast" id="toast"></div>
+
+  </div>
+
+  <script src="/script.js?v=3"></script>
+</body>
+</html>
